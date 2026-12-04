@@ -22,7 +22,8 @@ window.BRIMM_STORES = {
 // from an organic one — by the source itself AND by utm_medium=paid (organic tags say social).
 // STORY TAGS (28 Nov 2026): igs / fbs — the link stickers on Instagram and Facebook Stories (#2848, #2927) — reach the store tagged too
 // PDF TAG (PD #2940-F, 28 Nov 2026): pdf — the trip PDF footer's "Get the app: brimm.ai/download" link; medium pdf, not social
-window.BRIMM_TAGS = { sources: ['ig', 'tt', 'x', 'yt', 'fb', 'li', 'igad', 'ttad', 'xad', 'ytad', 'fbad', 'igs', 'fbs', 'pdf'], applePt: '' };
+// GOOGLE SEARCH ADS (PD #3298, 4 Dec 2026): gad — the founder's Search campaign lands on /download?s=gad; it ends in "ad", so medium paid
+window.BRIMM_TAGS = { sources: ['ig', 'tt', 'x', 'yt', 'fb', 'li', 'igad', 'ttad', 'xad', 'ytad', 'fbad', 'igs', 'fbs', 'pdf', 'gad'], applePt: '' };
 // THE STORE APP, NOT ITS WEB PAGE (HQ #2694, founder 27 Nov 2026): from an app's in-app browser (X, Instagram, TikTok…) the web address
 // opens the store's WEB page inside that app — one tap more. Android's intent link asks the system for the Play Store app directly, with
 // the same referrer and Play's web page as its own fallback (S.browser_fallback_url); market:// is the same request without the fallback;
