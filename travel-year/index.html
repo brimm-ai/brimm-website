@@ -22,11 +22,12 @@
     --teal:#7EC8C8;--gold:#FAC775}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-  main{max-width:480px;margin:0 auto;padding:28px 18px 32px}
+  main{max-width:480px;margin:0 auto;padding:28px 16px 32px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal);font-weight:800;font-size:22px}
   .brand img{width:30px;height:30px}
-  h1{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:31px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.3px}
+  h1{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:31px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.3px;text-wrap:balance}
   h1 .m{color:var(--gold)}
+  h1 .nw,.sub .nw{white-space:nowrap}   /* the line breaks before "without", never leaving "a visa." alone */
   .sub{color:var(--muted);font-size:17px;margin:0 0 22px}
   .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .pick label{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
@@ -37,7 +38,7 @@
   .pick label:focus-within{border-color:var(--teal)}
   .eyebrow{color:var(--teal);font-weight:800;letter-spacing:2px;font-size:13px;margin:26px 0 12px}
   .brk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;margin:0 0 14px}
-  .brk .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .brk .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;row-gap:2px}
   .brk h2{font-size:19px;margin:0;font-weight:800}
   .brk .when{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
   .brk .dates{color:var(--muted);font-size:14px;margin:4px 0 12px}
@@ -46,15 +47,16 @@
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,18,.30) 0%,rgba(6,9,18,0) 35%,rgba(6,9,18,.10) 55%,rgba(6,9,18,.78) 100%)}
   .tile .pill{position:absolute;z-index:1;top:8px;left:8px;right:8px;width:max-content;max-width:calc(100% - 16px);background:rgba(6,9,18,.72);color:var(--ink);font-size:12px;font-weight:700;
-    padding:3px 8px;border-radius:999px;line-height:1.3}
+    padding:3px 8px;border-radius:999px;line-height:1.3;white-space:nowrap}
+  .tile .pill.s1{font-size:11px;padding:3px 6px}.tile .pill.s2{font-size:10px;padding:3px 5px;letter-spacing:-.1px}
   .tile .pill.easy{color:#8FE9C9}
   .tile .city{position:absolute;z-index:1;left:9px;right:6px;bottom:8px;font-weight:800;font-size:15px;line-height:1.15}
   .credit{color:var(--faint);font-size:11px;margin:8px 2px 0}
-  .note{color:var(--faint);font-size:12.5px;line-height:1.5;text-align:center;margin:18px 4px 14px}
+  .note{color:var(--faint);font-size:12.5px;line-height:1.5;text-align:center;margin:18px 4px 12px}
   .note a{color:var(--faint)}
   .go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:linear-gradient(90deg,#357D7D,#7C52F8);color:#fff;
     font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 8px 28px rgba(124,82,248,.35)}
-  .src{color:var(--faint);font-size:11px;line-height:1.5;margin:16px 4px 0}
+  .src{color:var(--faint);font-size:11px;line-height:1.5;margin:16px 4px 0;text-align:center}
   .src a{color:var(--faint)}
   @media (max-width:360px){h1{font-size:30px}.tile .city{font-size:13.5px}.tile .pill{font-size:11px}}
 </style>
@@ -62,8 +64,8 @@
 <body>
 <main>
   <a class="brand" href="/"><img src="/assets/mark-dark-foreground.svg?v=88298876" alt=""><span>brimm</span></a>
-  <h1 id="head"><span id="n"></span><br><span class="m" id="m"></span> without a visa.</h1>
-  <p class="sub">Your <span id="yr"></span>, already mapped. Where are you going?</p>
+  <h1 id="head"><span id="n"></span><br><span class="m" id="m"></span> <span class="nw">without a visa.</span></h1>
+  <p class="sub">Your <span id="yr"></span>, already mapped. <span class="nw">Where are you going?</span></p>
   <div class="pick">
     <label><span>Passport</span><select id="pp" aria-label="Passport"></select></label>
     <label><span>I live in</span><select id="res" aria-label="I live in"></select></label>
@@ -108,9 +110,9 @@
       var when = b.expected ? 'expected · ' + MONTH[D(b.start).getUTCMonth()] : days <= 0 ? 'now' : 'in ' + days + ' day' + (days === 1 ? '' : 's');
       var e = D(b.end), s = D(b.start);
       var range = nice(b.start) + (s.getUTCMonth() !== e.getUTCMonth() ? ' ' + MON[s.getUTCMonth()] : '') + ' – ' + nice(b.end) + ' ' + MON[e.getUTCMonth()];
-      var dates = range + ' · ' + b.days + ' days' + (b.expected ? ' · dates confirmed by moon sighting' : '');
+      var dates = range + ' · ' + b.days + ' days' + (b.expected ? ' · dates confirmed by moon sighting' : '');
       var tiles = P.tiles[i] || [];
-      html += '<section class="brk"><div class="top"><h2>' + esc(b.name) + ' break</h2><span class="when">' + esc(when) + '</span></div>'
+      html += '<section class="brk"><div class="top"><h2>' + esc(b.name) + (b.days === 3 && D(b.start).getUTCDay() === 5 ? ' weekend' : ' break') + '</h2><span class="when">' + esc(when) + '</span></div>'
         + '<div class="dates">' + esc(dates) + '</div><div class="tiles">'
         + tiles.map(function (x) {
           return '<div class="tile"><img src="/assets/hero/' + x.slug + '-960.jpg" alt="" loading="lazy"><span class="pill' + (/^No visa/.test(x.word) ? ' easy' : '') + '">' + esc(x.word) + '</span><span class="city">' + esc(x.city) + '</span></div>';
@@ -119,11 +121,23 @@
     });
     $('breaks').innerHTML = html;
     var c = P.checkedOn.split('-');
-    $('note').innerHTML = 'Visa answers from brimm’s visa check · passport: ' + esc(T.names[pp]) + (res !== pp ? ' · living in ' + esc(R.name === 'United Arab Emirates' ? 'the UAE' : R.name) : '')
-      + ' · checked ' + (+c[2]) + ' ' + MON[+c[1] - 1] + ' ' + c[0] + '. “· if” means a condition applies. Always check the official site before you book.';
+    $('note').textContent = 'brimm’s visa check · ' + (+c[2]) + ' ' + MON[+c[1] - 1] + ' ' + c[0] + ' · always check the official site before you book.';
     var S = T.sources[res];
-    $('src').innerHTML = 'Long weekends: ' + T.year + ' official holidays, ' + esc(S.label) + ' — <a href="' + esc(S.url) + '" rel="noopener" target="_blank">source</a>. Days off counted with Saturday and Sunday, no leave taken. Islamic holidays follow moon sighting, so their dates are expected.';
+    $('src').innerHTML = 'A pill ending in “if” means a condition applies. Long weekends: ' + T.year + ' official holidays, ' + esc(S.label) + ' — <a href="' + esc(S.url) + '" rel="noopener" target="_blank">source</a>. Days off counted with Saturday and Sunday, no leave taken. Islamic holidays follow moon sighting, so their dates are expected.';
+    fitPills();
   }
+  function fitPills() {
+    // a pill that does not fit its tile steps down a size (11, then 10 px), and its whole row with it — its words are never cut or wrapped
+    [].forEach.call(document.querySelectorAll('.tiles'), function (row) {   // one size for the whole row: the smallest any pill in it needs
+      var pills = row.querySelectorAll('.pill'), need = 0;
+      [].forEach.call(pills, function (p) { p.classList.remove('s1', 's2'); });   // measured afresh each time
+      [].forEach.call(pills, function (p) { var room = p.parentNode.clientWidth - 16;
+        if (p.scrollWidth > room) { p.classList.add('s1'); if (p.scrollWidth > room) need = 2; else need = Math.max(need, 1); p.classList.remove('s1'); } });
+      if (need) [].forEach.call(pills, function (p) { p.classList.add('s' + need); });
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPills);   // sizes measured again once Manrope has drawn
+  addEventListener('resize', fitPills);
   fillRes();
   var pp = fillPp(q.get('p') || 'IN');
   render(pp);
