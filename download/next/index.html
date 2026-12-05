@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get brimm</title>
+<!-- brimm.ai/download/next — THE PREVIEW OF FIX (A) (PD #3765 + #3772, 6 Dec 2026). NOT LINKED ANYWHERE, NOT FOR SEARCH: it exists so the
+     fix can be tried from real ads on a real Android and iPhone BEFORE /download changes. /download itself is untouched.
+     WHAT CHANGES against /download (same look, same counter, same tags):
+       · ANDROID, inside an app's browser (Instagram, Facebook, TikTok…): the page asks for the Play Store APP straight away with the intent
+         link — intent://details?id=ai.brimm.app&referrer=…#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=<Play's
+         https page with the same referrer>;end — instead of today's hidden market:// try. If the app's browser cannot hand it to Play, Android
+         itself falls back to Play's web page, still tagged. X (Twitter) keeps market:// — its browser answers intent:// with "No apps can
+         perform this action" (founder's tap, 27 Nov 2026).
+       · iPHONE, inside an app's browser: the page asks for the App Store APP with itms-apps://, then after 1.5 s, if it is still on screen,
+         goes to the App Store's https address. Both carry Apple's campaign tags (pt = our provider token 129712466, read from App Store
+         Connect → Campaigns on 6 Dec 2026; ct = the source tag), so App Store Connect can count them once 5+ installs exist per campaign.
+       · A normal browser (Chrome, Safari) behaves exactly as /download does today.
+     The ONE button stays, with the same store-app link, for anyone the automatic step did not move. brimm stores nothing. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060912">
+<noscript><meta http-equiv="refresh" content="0;url=/#get"></noscript>
+<link rel="preload" href="/assets/fonts/Manrope-Bold-latin.ttf?v=0702f46a" as="font" type="font/ttf" crossorigin>
+<style>
+  @font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope-Regular-latin.ttf?v=35083cda') format('truetype');font-weight:400 600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope-Bold-latin.ttf?v=0702f46a') format('truetype');font-weight:700 900;font-display:swap}
+  :root{--night:#060912;--ink:#F4F7FA;--muted:rgba(244,247,250,.72);--faint:rgba(244,247,250,.52)}
+  html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;text-align:center;
+    background:radial-gradient(60% 40% at 50% 38%,rgba(124,82,248,.18),transparent 70%)}
+  img.mark{width:72px;height:72px}
+  h1{font-size:28px;font-weight:800;margin:18px 0 6px;letter-spacing:-.3px}
+  p.sub{margin:0 0 28px;color:var(--muted);font-size:15px}
+  a.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;border-radius:16px;
+    background:linear-gradient(90deg,#357D7D,#7C52F8);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 8px 28px rgba(124,82,248,.35)}
+  p.wait{margin:18px 0 0;color:var(--faint);font-size:13px}
+</style>
+<script src="/assets/stores.js?v=ccb44303"></script>
+</head>
+<body>
+<main>
+  <img class="mark" src="/assets/mark-dark-foreground.svg?v=88298876" alt="">
+  <h1>Get brimm</h1>
+  <p class="sub">Your trip, visa-checked, day by day.</p>
+  <a class="go" id="go" href="/#get">Get the app</a>
+  <p class="wait" id="wait">Opening the store…</p>
+</main>
+<script>
+  (function () {
+    var APPLE_PT = '129712466';   // App Store Connect → Campaigns provider token (read 6 Dec 2026); public by design, it rides every campaign link
+    var d = window.BRIMM_DEVICE, m = /[?&]s=([a-z]{1,5})(?:&|$)/.exec(location.search), tag = m ? m[1] : '';
+    var c = /[?&]s=([^&]*)/.exec(location.search), ctag = '';
+    try { ctag = c ? decodeURIComponent(c[1]) : ''; } catch (e) { ctag = 'other'; }
+    window.BRIMM_COUNT(ctag, 'open');
+    if (d !== 'ios' && d !== 'android') { location.replace('/#get'); return; }   // COMPUTER: the home page's download section
+    var X = /Twitter/i.test(navigator.userAgent || '');
+    var okTag = window.BRIMM_TAGS.sources.indexOf(tag) >= 0 ? tag : '';
+    // iPhone links: the App Store address with Apple's campaign tags (only for a tag on the fixed list, as /download does for Play)
+    var iosWeb = window.BRIMM_STORES.ios.url + (okTag ? '?pt=' + APPLE_PT + '&ct=' + okTag + '&mt=8' : '');
+    var iosApp = iosWeb.replace(/^https:\/\//, 'itms-apps://');
+    // Android links: the intent link (Play app, Play's tagged web page as Android's own fallback); market:// for X's browser only
+    var playLink = window.BRIMM_STORE_APP_URL('play', tag, X ? 'market' : 'intent');
+    var go = document.getElementById('go');
+    if (d === 'android') { go.textContent = 'Open Google Play'; go.href = playLink; }
+    else { go.textContent = 'Open the App Store'; go.href = iosWeb; }   // a TAP on iPhone keeps Apple's universal link (#2830: itms-apps on a tap failed in Facebook's browser)
+    go.addEventListener('click', function () { window.BRIMM_COUNT(ctag, 'tap'); });
+    var t0 = Date.now(), gone = false;
+    document.addEventListener('visibilitychange', function () {
+      if (!gone && document.visibilityState === 'hidden' && Date.now() - t0 < 15000) { gone = true; window.BRIMM_COUNT(ctag, 'away'); }
+    });
+    if (!window.BRIMM_IN_APP && d === 'ios') {   // Safari: today's /download (Apple's universal link), now carrying the campaign tags
+      window.BRIMM_COUNT(ctag, 'auto');
+      location.replace(iosWeb);
+    } else if (!window.BRIMM_IN_APP) {   // Chrome on Android: exactly today's /download (the intent link)
+      window.BRIMM_OPEN_STORE('play', tag, function (kind) { window.BRIMM_COUNT(ctag, kind); });
+    } else if (d === 'android') {
+      window.BRIMM_COUNT(ctag, 'try');
+      location.href = playLink;   // the jump itself (not a hidden frame): the in-app browser hands it to Android, which opens Play
+    } else {
+      window.BRIMM_COUNT(ctag, 'try');
+      location.href = iosApp;
+      setTimeout(function () { if (!document.hidden) location.href = iosWeb; }, 1500);
+    }
+    setTimeout(function () { var w = document.getElementById('wait'); if (w && !document.hidden) w.style.visibility = 'hidden'; }, 2500);
+  })();
+</script>
+</body>
+</html>
