@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My travel year · brimm</title>
 <!-- brimm.ai/travel-year — "MY TRAVEL YEAR", A PREVIEW (PD #3785, founder approved "NOW", 6 Dec 2026; picture: brimm-planning
-     2026-12-06/mocks/pd-dream-my-travel-year.png, left screen). NOT LINKED from the live site, not in the sitemap, noindex.
+     2026-12-06/mocks/pd-dream-my-travel-year.png, left screen). LINKED from the footer of every page (founder #3956, mock #501); not in the sitemap; noindex (a page that answers
+     one person's passport is not a search page). DOWNLOAD at the top and the bottom (founder #3956, mock #495).
      NOTHING HERE IS TYPED BY HAND: every number, date, place and visa word comes from travel-year/data.js, which brimm-ai
      tools/travel-year/build-data.js writes — the visa words from the website's own visa engine (assets/check-engine.js) on the
      visa API answers brimm has stored; the holidays from the official calendars it names; n and m counted there. -->
@@ -24,6 +25,9 @@
   html,body{margin:0;background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
   main{max-width:480px;margin:0 auto;padding:28px 16px 32px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal);font-weight:800;font-size:22px}
+  /* THE DOWNLOAD PILL (founder #3902, mock #495): seen on the first screen; the site's own "Get the app" pill style (site.css .cta).
+     A phone header pill is a deliberate exception to 25 Nov's rule - this header holds only the logo, so the one word fits. */
+  .head{display:flex;align-items:center;justify-content:space-between}.pill-dl{background:linear-gradient(100deg,#357D7D,#7C52F8);color:#fff;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;text-decoration:none}
   .brand img{width:30px;height:30px}
   h1{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:31px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.3px;text-wrap:balance}
   h1 .m{color:var(--gold)}
@@ -63,7 +67,7 @@
 </head>
 <body>
 <main>
-  <a class="brand" href="/"><img src="/assets/mark-dark-foreground.svg?v=88298876" alt=""><span>brimm</span></a>
+  <div class="head"><a class="brand" href="/"><img src="/assets/mark-dark-foreground.svg?v=88298876" alt=""><span>brimm</span></a><a class="pill-dl" href="/download?s=dream">Download</a></div>
   <h1 id="head"><span id="n"></span><br><span class="m" id="m"></span> <span class="nw">without a visa.</span></h1>
   <p class="sub">Your <span id="yr"></span>, already mapped. <span class="nw">Where are you going?</span></p>
   <div class="pick">
@@ -73,7 +77,7 @@
   <div class="eyebrow">YOUR NEXT BREAKS</div>
   <div id="breaks"></div>
   <p class="note" id="note"></p>
-  <a class="go" id="go" href="/download?s=dream">Open my travel year in brimm</a>
+  <a class="go" id="go" href="/download?s=dream"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:10px"><path d="M12 4v11"/><path d="M7 10.5 12 15.5 17 10.5"/><path d="M5 20h14"/></svg>Download brimm</a>
   <p class="src" id="src"></p>
 </main>
 <script src="/travel-year/data.js"></script>
