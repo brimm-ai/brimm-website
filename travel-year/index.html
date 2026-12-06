@@ -27,7 +27,7 @@
   .brand img{width:30px;height:30px}
   h1{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:31px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.3px;text-wrap:balance}
   h1 .m{color:var(--gold)}
-  h1 .nw,.sub .nw{white-space:nowrap}   /* the line breaks before "without", never leaving "a visa." alone */
+  h1 .nw,.sub .nw,.credit .nw{white-space:nowrap}   /* never split: "without a visa.", "Where are you going?", a photo credit */
   .sub{color:var(--muted);font-size:17px;margin:0 0 22px}
   .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .pick label{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
@@ -102,23 +102,34 @@
     var today = new Date(); var t0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     $('n').textContent = R.n + ' long weekend' + (R.n === 1 ? '' : 's') + '.';
     $('m').textContent = P.m + (P.m === 1 ? ' country' : ' countries');
-    var html = '', shown = 0;
+    // THE NEXT OFFICIAL LONG WEEKENDS, then THE SUMMER CARD (PD #3830): a season, not a holiday — no dates, no countdown. While summer is
+    // still ahead, two official breaks + summer; after it, three official breaks.
+    var summerAhead = t0 < Date.UTC(T.year, 8, 1), want = summerAhead ? 2 : 3;
+    var html = '', shown = 0, onScreen = {};
+    function card(title, when, dates, tiles) {
+      tiles.forEach(function (x) { onScreen[x.slug] = 1; });
+      return '<section class="brk"><div class="top"><h2>' + esc(title) + '</h2><span class="when">' + esc(when) + '</span></div>'
+        + '<div class="dates">' + esc(dates) + '</div><div class="tiles">'
+        + tiles.map(function (x) {
+          return '<div class="tile"><img src="/assets/hero/' + x.slug + '-960.jpg" alt="" loading="lazy"><span class="pill' + (/^No visa/.test(x.word) ? ' easy' : '') + '">' + esc(x.word) + '</span><span class="city">' + esc(x.city) + '</span></div>';
+        }).join('') + '</div>'
+        + '<p class="credit">Photos on Unsplash: ' + tiles.map(function (x) { return '<span class="nw">' + esc(x.city) + ' · ' + esc(x.credit) + '</span>'; }).join(', ') + '</p></section>';
+    }
     R.breaks.forEach(function (b, i) {
-      if (shown >= 3 || D(b.end).getTime() < t0) return;
+      if (shown >= want || D(b.end).getTime() < t0) return;
       shown++;
       var days = Math.round((D(b.start).getTime() - t0) / 864e5);
       var when = b.expected ? 'expected · ' + MONTH[D(b.start).getUTCMonth()] : days <= 0 ? 'now' : 'in ' + days + ' day' + (days === 1 ? '' : 's');
       var e = D(b.end), s = D(b.start);
       var range = nice(b.start) + (s.getUTCMonth() !== e.getUTCMonth() ? ' ' + MON[s.getUTCMonth()] : '') + ' – ' + nice(b.end) + ' ' + MON[e.getUTCMonth()];
-      var dates = range + ' · ' + b.days + ' days' + (b.expected ? ' · dates confirmed by moon sighting' : '');
-      var tiles = P.tiles[i] || [];
-      html += '<section class="brk"><div class="top"><h2>' + esc(b.name) + (b.days === 3 && D(b.start).getUTCDay() === 5 ? ' weekend' : ' break') + '</h2><span class="when">' + esc(when) + '</span></div>'
-        + '<div class="dates">' + esc(dates) + '</div><div class="tiles">'
-        + tiles.map(function (x) {
-          return '<div class="tile"><img src="/assets/hero/' + x.slug + '-960.jpg" alt="" loading="lazy"><span class="pill' + (/^No visa/.test(x.word) ? ' easy' : '') + '">' + esc(x.word) + '</span><span class="city">' + esc(x.city) + '</span></div>';
-        }).join('') + '</div>'
-        + '<p class="credit">Photos on Unsplash: ' + tiles.map(function (x) { return esc(x.city) + ' · ' + esc(x.credit); }).join(', ') + '</p></section>';
+      var dates = range + ' · ' + b.days + ' days' + (b.expected ? ' · dates confirmed by moon\u00a0sighting' : '');
+      html += card(b.name + (b.days === 3 && D(b.start).getUTCDay() === 5 ? ' weekend' : ' break'), when, dates, P.tiles[i] || []);
     });
+    if (summerAhead && P.summer && P.summer.length) {   // the far places in ease order; the first three not already on this screen
+      var fresh = P.summer.filter(function (x) { return !onScreen[x.slug]; });
+      var pick = fresh.concat(P.summer.filter(function (x) { return onScreen[x.slug]; })).slice(0, 3);
+      html += card('Summer', 'July–August', 'Dream bigger', pick);
+    }
     $('breaks').innerHTML = html;
     var c = P.checkedOn.split('-');
     $('note').textContent = 'brimm’s visa check · ' + (+c[2]) + ' ' + MON[+c[1] - 1] + ' ' + c[0] + ' · always check the official site before you book.';
