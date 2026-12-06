@@ -78,6 +78,8 @@
     background:rgba(6,9,18,.55);border:1px solid rgba(126,200,200,.5);color:#fff;font-weight:800;font-size:15px;letter-spacing:-.005em;text-decoration:none;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
   .live:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  /* THE TRAVEL-YEAR LINE (founder #3956): under Destinations, the tiles' teal arrow-link look; 44 px tall to tap (padding, not size) */
+  .lede.yr{margin-top:2px}.lede.yr a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--teal);font-weight:800;text-decoration:none}.lede.yr a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
   .live .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(126,200,200,.6);animation:livepulse 2.4s ease-out infinite}
   .live .arr{color:var(--teal)}
   .live .short{display:none}
@@ -325,7 +327,7 @@
 
 <section class="places" id="places">
   <div class="wrap">
-    <div class="shead c rv"><span class="tag">Destinations</span><h2>Where will you <span class="grad">brimm next?</span></h2><p class="lede">A few favourites, with the months we'd pick.</p></div>
+    <div class="shead c rv"><span class="tag">Destinations</span><h2>Where will you <span class="grad">brimm next?</span></h2><p class="lede">A few favourites, with the months we'd pick.</p><p class="lede yr"><a href="/travel-year/">See your 2027 long weekends →</a></p></div>
 <!-- WALL:START (written by tools/build-home.js) -->
     <div class="wall rv">
       <a class="tile" href="/itinerary/paris-5-days/"><img src="/assets/hero/paris-wall.jpg?v=ec1a3818" alt="Paris, France" loading="lazy" decoding="async"><span class="t"><b>Paris</b><span class="cty">France</span><span class="mo">Best Apr–Oct</span><span class="go">5-day plan →</span></span><span class="pc">Léonard Cotte on Unsplash</span></a>
