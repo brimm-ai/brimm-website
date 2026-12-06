@@ -9,7 +9,7 @@
 // Kashmir: none of these places is in the never-promoted list, and the build refuses one that is (brimm-ai data/neverPromoted.ts).
 //   node tools/build-home.js            rewrite index.html
 const fs = require('fs'), path = require('path');
-const SITE = path.join(__dirname, '..'), REPO = 'D:/brimm-ai';
+const SITE = path.join(__dirname, '..'), REPO = process.env.BRIMM_REPO || 'D:/brimm-wt';   // the CODE branch (ui-redesign-2026) — the pins and photo credits live there; D:/brimm-ai is the docs checkout
 const { loadTs } = require(path.join(REPO, 'tools/money-golden/load'));
 const DEST = JSON.parse(fs.readFileSync(path.join(REPO, 'data/allDestinations.json'), 'utf8'));
 const { MARQUEE_PHOTOS } = loadTs('data/marqueePhotos.ts');
@@ -26,9 +26,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // kind; the grid (index.html) lays them 4 + 4 on wide screens, and on a phone Paris across the top, pairs, then the last across the
 // bottom, so there is no gap at any width.
 // 'pin1' = the place's second approved pin, where its first is the hero's or another section's (no photo twice on the page).
+// Paris is 'pin1' since 6 Dec 2026: the code branch lists Chris Karidis (the hero's Paris) first, so the wall keeps Léonard Cotte.
 const PLACES = [
-  ['paris', 'Paris', 'pin'], ['rome', 'Rome', 'pin'], ['barcelona', 'Barcelona', 'pin'], ['london', 'London', 'seo'],
-  ['istanbul', 'Istanbul', 'pin1'], ['tbilisi', 'Tbilisi', 'seo'], ['bali', 'Bali', 'pin1'],
+  ['paris', 'Paris', 'pin1'], ['rome', 'Rome', 'pin'], ['barcelona', 'Barcelona', 'seo'], ['london', 'London', 'seo'],
+  ['istanbul', 'Istanbul', 'pin1'], ['tbilisi', 'Tbilisi', 'seo'], ['bali', 'Bali', 'seo-wall'],
   // HQ #110(b), 1 Nov 2026: the eighth tile, Switzerland — the live Zurich plan page and its own photo. Its months are Zurich's own row
   // (the one source), never typed here.
   ['zurich', 'Zurich', 'seo'],
@@ -37,7 +38,7 @@ const PLACES = [
 // landmark is not in the middle of the frame
 const WALL_SRC = { paris: 'paris-wall.jpg', rome: 'rome-960.jpg', barcelona: 'barcelona-960.jpg', london: 'london-960.jpg',
   istanbul: 'istanbul-wall.jpg', tbilisi: 'tbilisi-960.jpg', bali: 'bali-wall.jpg', zurich: 'zurich-960.jpg' };
-const FOCUS = { barcelona: '50% 28%' };
+const FOCUS = {};   // (Barcelona's 28% was for the Sagrada Família frame, swapped 6 Dec 2026 — PD #3984)
 // THE HERO (founder, 29 Oct 2026 11:10): three scenes that change together — the city's approved photo behind, and on the phone the real
 // Home of the test account with that city's trip as its hero trip (assets/app/home-<slug>.webp, captured on the Pixel).
 const HERO = ['paris', 'dubai', 'singapore'];
@@ -50,9 +51,11 @@ const info = (slug, city, src) => {
   const row = rowOf(city); if (!row) throw new Error(`no dataset row for ${city}`);
   if (NEVER_PROMOTED_NAMES.some(n => n.toLowerCase() === city.toLowerCase())) throw new Error(`${city} is never promoted (Kashmir rule)`);
   if (!WALL_SRC[slug] && !fs.existsSync(path.join(SITE, 'assets/hero', slug + '-600.jpg')) && !fs.existsSync(path.join(SITE, 'assets/hero', slug + '-960.jpg'))) throw new Error(`no photo for ${slug}`);
-  const by = src === 'seo' ? (SEO_CREDIT[slug] || {}).by : pinBy(city, src === 'pin1' ? 1 : 0);
+  // 'seo-wall' = the tile's own file credited under '<slug>-wall' in PHOTO_CREDIT (the Bali tile, PD #3984)
+  const key = src === 'seo-wall' ? slug + '-wall' : slug;
+  const by = src === 'seo' || src === 'seo-wall' ? (SEO_CREDIT[key] || {}).by : pinBy(city, src === 'pin1' ? 1 : 0);
   if (!by) throw new Error(`no credit for ${slug}`);
-  return { row, by, label: src === 'seo' && SEO_CREDIT[slug] ? SEO_CREDIT[slug].label : `${city}, ${row.country === 'The Netherlands' ? 'Netherlands' : row.country}` };
+  return { row, by, label: (src === 'seo' || src === 'seo-wall') && SEO_CREDIT[key] ? SEO_CREDIT[key].label : `${city}, ${row.country === 'The Netherlands' ? 'Netherlands' : row.country}` };
 };
 const itins = fs.readdirSync(path.join(SITE, 'itinerary'));
 const tiles = PLACES.map(([slug, city, src]) => {
