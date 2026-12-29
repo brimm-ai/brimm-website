@@ -47,7 +47,9 @@
     data.places.forEach((p, i) => { const t = tier(p, q, data.countryAliases); if (t >= 0) hits.push({ p, t, i }); });
     // the main stay base leads under its island's name (#613, the app's mainBaseFirst); `b` = baseFor, `m` = mainBaseFor
     const leads = (x, y) => (x.m || []).some(n => fold(n).includes(q) && (y.b || []).includes(n) && !(y.m || []).includes(n));
-    return hits.sort((a, b) => a.t - b.t || (leads(a.p, b.p) ? -1 : leads(b.p, a.p) ? 1 : 0) || a.i - b.i);
+    // a place whose OWN name was typed, checked by us or very big (`f`, the app's goesFirst, #5738/#5742), before a bigger one we did not check; `g` = marquee, then editorial
+    const front = p => (p.f && fold(p.city).startsWith(q) ? 0 : 1);
+    return hits.sort((a, b) => a.t - b.t || (leads(a.p, b.p) ? -1 : leads(b.p, a.p) ? 1 : 0) || (a.p.g || 0) - (b.p.g || 0) || front(a.p) - front(b.p) || a.i - b.i);
   }
   function places(query, data) {
     const q = fold(query.trim()); if (!q) return [];
