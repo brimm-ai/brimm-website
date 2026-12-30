@@ -8,6 +8,8 @@
 <!-- the 404 (founder, HQ #172, 3 Nov 2026): GitHub Pages serves this file for any address that has no page. Never indexed, never in the
      sitemap, no tracking. Every address on it starts with "/" because it is served at whatever path was asked for (/visa/x/ too). -->
 <meta name="robots" content="noindex">
+<!-- a shared trip, brimm.ai/t/<16 characters>, has no file of its own: its page is /t/ (HQ #6032) -->
+<script>(function(){var m=/^\/t\/([A-Za-z0-9_-]{16})\/?$/.exec(location.pathname);if(m)location.replace('/t/?c='+m[1]);})();</script>
 <style>
   /* Manrope, served from this site (no third-party font call); SIL OFL: /assets/fonts/Manrope-OFL.txt */
   @font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope-Regular-latin.ttf?v=35083cda') format('truetype');font-weight:400 600;font-display:swap}
@@ -70,7 +72,7 @@
 </footer>
 <!-- SITE-FOOT:END -->
 <script src="/assets/stores.js?v=653b90dc"></script>
-<script src="/assets/site.js?v=0e7df8ad"></script>
+<script src="/assets/site.js?v=0e7df8ad"></script>
 <!-- ANALYTICS:START (tools/site-chrome.js) -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "85e4c7648517449caa94634ceeb46c7e"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- ANALYTICS:END -->

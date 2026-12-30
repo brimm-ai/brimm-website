@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A trip, planned with brimm</title>
+<meta name="description" content="A friend shared a trip with you, day by day.">
+<meta property="og:title" content="A trip, planned with brimm">
+<meta property="og:description" content="A friend shared a trip with you, day by day.">
+<meta property="og:image" content="https://brimm.ai/assets/og-image.png?v=c121449c">
+<!-- brimm.ai/t/<16 characters>: A SHARED TRIP, READ-ONLY (founder's yes 5 Dec 2026, HQ mock #457, note #3568; DRAFT of 31 Dec 2026, HQ #6032).
+     GitHub Pages has no page at /t/<code>, so 404.html sends that address here as /t/?c=<code> and this page writes /t/<code> back.
+     What may be shown is decided by the SERVER (api-proxy sharedTrip.ts, a whitelist): never passports, visas, costs, flights, hotel or email.
+     Every word from a trip is set with textContent, never as HTML. Never indexed: a link is for the person who got it. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060912">
+<script>
+  // Before anything loads: the code, the clean address, and Apple's own "Open in the app" bar with the trip's address inside it.
+  (function () {
+    var m = /^\/t\/([A-Za-z0-9_-]{16})\/?$/.exec(location.pathname) || /[?&]c=([A-Za-z0-9_-]{16})(?:&|$)/.exec(location.search);
+    window.TRIP_CODE = m ? m[1] : '';
+    if (!m) return;
+    try { history.replaceState(null, '', '/t/' + m[1]); } catch (e) { /* the page works without the short address */ }
+    document.write('<meta name="apple-itunes-app" content="app-id=6828996131, app-argument=https://brimm.ai/t/' + m[1] + '">');
+  })();
+</script>
+<style>
+  @font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope-Regular-latin.ttf?v=35083cda') format('truetype');font-weight:400 600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope-Bold-latin.ttf?v=0702f46a') format('truetype');font-weight:700 900;font-display:swap}
+  @font-face{font-family:'Noto Serif';src:url('/assets/fonts/NotoSerif-Bold-latin.woff?v=291db946') format('woff');font-weight:700;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#F7F4EC;color:#0B1220;font-family:Manrope,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  [hidden]{display:none!important}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  .hero{position:relative;background:linear-gradient(135deg,#1D4A52,#2B2457);color:#fff;min-height:290px;display:flex;overflow:hidden}
+  .hero>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,18,.1),rgba(6,9,18,.12) 38%,rgba(6,9,18,.86))}
+  .hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:16px;padding-bottom:20px}
+  .bar{background:#060912;padding:13px 0}
+  .logo{display:flex;align-items:center;gap:8px}
+  h1{font-family:'Noto Serif',Georgia,serif;font-size:clamp(28px,6vw,42px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+  .meta{margin:18px 0 6px;color:#4B5768;font-size:15.5px}
+  h2{margin:26px 0 10px;font-size:14px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#0B6B57;overflow-wrap:anywhere}
+  .banner{position:relative;margin:0 0 12px;border-radius:16px;overflow:hidden;aspect-ratio:16/8;background:#DDE3E6}
+  .banner img{width:100%;height:100%;object-fit:cover;display:block}
+  .banner::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,transparent,rgba(6,9,18,.78));pointer-events:none}
+  .banner b{position:absolute;left:14px;right:14px;bottom:28px;z-index:1;color:#fff;font-size:17px;line-height:1.25}
+  .credit{position:absolute;left:14px;bottom:9px;z-index:1;color:#fff;font-size:11.5px;text-decoration:none}
+  .hero .credit{position:static;margin-top:8px}
+  .hero h1{margin-top:auto}
+  .stop{display:flex;gap:14px;background:#fff;border:1px solid #E2E5E8;border-radius:14px;padding:13px 14px;margin-bottom:10px}
+  .stop time{flex:0 0 46px;color:#4B5768;font-size:14px;line-height:22px;font-weight:700}
+  .stop div{min-width:0}
+  .stop h3{font-size:16px;line-height:22px;overflow-wrap:anywhere}
+  .stop p{color:#4B5768;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+  .get{margin:32px 0 40px;background:#0B1220;color:#fff;border-radius:18px;padding:22px 16px;text-align:center}
+  .get h4{text-wrap:balance;font-family:'Noto Serif',Georgia,serif;font-size:21px}
+  .get>p{color:#C2CCD8;font-size:14.5px;margin:4px 0 16px}
+  .btn{display:flex;align-items:center;justify-content:center;max-width:340px;min-height:52px;margin:0 auto 14px;border-radius:26px;border:0;width:100%;
+    background:linear-gradient(100deg,#357D7D,#7C52F8);color:#fff;font:800 16.5px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .badges img{height:46px;width:auto;display:block}
+  #play img{height:68px;margin:-11px -10px}   /* Google's own file carries an empty margin */
+  .say{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+  .say h1{font-size:26px}
+  .say p{color:#4B5768;margin:8px 0 20px}
+  footer{padding:0 0 28px;text-align:center;font-size:13px;color:#4B5768}
+  footer a{color:#4B5768}
+</style>
+</head>
+<body>
+<main id="say" class="say" aria-live="polite"><h1 id="say1">Opening the trip…</h1><p id="say2"></p><button class="btn" id="again" type="button" hidden>Try again</button></main>
+<main id="trip" hidden>
+  <div class="bar"><div class="wrap"><a class="logo" href="/" aria-label="brimm home"><img src="/assets/mark-dark-foreground.svg?v=88298876" alt="" width="30" height="30"><img src="/assets/wordmark-dark.svg?v=b7c08c48" alt="brimm" width="69" height="20"></a></div></div>
+  <div class="hero"><div class="wrap">
+    <h1 id="title"></h1>
+  </div></div>
+  <div class="wrap"><p class="meta" id="meta"></p><div id="days"></div></div>
+</main>
+<div class="wrap" id="get" hidden>
+  <section class="get">
+    <h4>Plan your own trip with brimm</h4>
+    <p>Visa, days and costs in one app</p>
+    <a class="btn" id="open" href="/download?s=share" hidden>Open in brimm</a>
+    <div class="badges">
+      <a id="ios" rel="noopener"><img src="/assets/badges/app-store.svg?v=86c9954e" alt="Download on the App Store"></a>
+      <a id="play" rel="noopener"><img src="/assets/badges/google-play.png?v=f72611e2" alt="Get it on Google Play"></a>
+    </div>
+  </section>
+  <footer>© 2026 Brimm Limited, UAE · <a href="/privacy.html">Privacy</a></footer>
+</div>
+<noscript><p style="text-align:center;padding:24px">This page needs JavaScript to open the trip.</p></noscript>
+<script src="/assets/stores.js?v=653b90dc"></script>
+<script>
+(function () {
+  var URL_ = 'https://oejnnujlcmtzlkyifzag.supabase.co/functions/v1/api-proxy', code = window.TRIP_CODE, $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  var ask = function (body) {
+    return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+  };
+  function say(a, b, again) { $('trip').hidden = true; $('say').hidden = false; $('say1').textContent = a; $('say2').textContent = b; $('again').hidden = !again; }
+
+  // THE WAY INTO THE APP. The Play Store hands the code to a new install (App build, HQ #6032); the App Store passes nothing along, so an
+  // iPhone gets Apple's own bar at the top of Safari (above), which opens the app on this trip when brimm is there.
+  function doors(open) {
+    var play = window.BRIMM_STORES.play.url + '&referrer=' + encodeURIComponent('utm_source=friend&utm_medium=trip&utm_campaign=' + code);
+    $('play').href = play; $('ios').href = window.BRIMM_STORES.ios.url;
+    if (window.BRIMM_DEVICE === 'android') {
+      $('open').href = 'intent://t/' + code + '#Intent;scheme=brimm;package=ai.brimm.app;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+      $('open').hidden = !open; $('ios').hidden = true;
+    } else if (window.BRIMM_DEVICE === 'ios') $('play').hidden = true;
+    $('get').hidden = false;
+  }
+
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function range(a, b) {
+    var p = function (x) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x || ''); return m ? [+m[1], +m[2] - 1, +m[3]] : null; }, s = p(a), e = p(b);
+    if (!s || !e) return '';
+    if (s[0] === e[0] && s[1] === e[1]) return (s[2] === e[2] ? '' : s[2] + '–') + e[2] + ' ' + MON[e[1]] + ' ' + e[0];
+    return s[2] + ' ' + MON[s[1]] + (s[0] !== e[0] ? ' ' + s[0] : '') + ' – ' + e[2] + ' ' + MON[e[1]] + ' ' + e[0];
+  }
+
+  // THE PHOTOS COME FINISHED FROM THE SERVER: cover and top3[].photo = { url, by, link }, chosen there by the app's own rules (the picture
+  // names the place, in colour, the cover shows no sight that comes further down). No photo in the answer = no photo here, never a stand-in.
+  var pic = function (p) { return p && /^https:\/\/images\./.test(p.url || '') && p.by ? p : null; };
+  var sized = function (p, w) { return p.url + (p.url.indexOf('?') < 0 ? '?' : '&') + 'w=' + w + '&q=75&fm=jpg&fit=crop'; };
+  function show(p, w, alt, then) { var img = new Image(); img.alt = alt; img.onload = function () { then(img); }; img.src = sized(p, w); }
+
+  function creditOf(p) {
+    var by = el(p.link ? 'a' : 'span', 'credit', p.by + ' on Unsplash');
+    if (p.link && /^https:\/\//.test(p.link)) { by.href = p.link; by.rel = 'noopener'; by.target = '_blank'; }
+    return by;
+  }
+
+  function draw(t) {
+    var n = t.days.length, one = t.title.indexOf('→') < 0;
+    $('title').textContent = one && n > 1 ? n + ' days in ' + t.title : t.title;
+    document.title = $('title').textContent + ' · brimm';
+    $('meta').textContent = ['Planned with brimm', one ? '' : n + ' days', range(t.start, t.end), t.sharedBy ? 'shared by ' + t.sharedBy : ''].filter(Boolean).join(' · ');
+    var spots = [], box = $('days'); box.textContent = '';
+    t.days.forEach(function (d) {
+      if (!d.stops.length) return;
+      box.appendChild(el('h2', '', 'Day ' + d.day + (d.title ? ' · ' + d.title : '')));
+      t.top3.forEach(function (top) {
+        if (top.used || !d.stops.some(function (s) { return s.name === top.name; })) return;
+        top.used = true;
+        var slot = el('figure', 'banner'); slot.hidden = true; box.appendChild(slot); spots.push({ top: top, slot: slot });
+      });
+      d.stops.forEach(function (s) {
+        var row = el('article', 'stop'), words = el('div');
+        if (s.time) row.appendChild(el('time', '', s.time));
+        words.appendChild(el('h3', '', s.name));
+        if (s.description) words.appendChild(el('p', '', s.description));
+        row.appendChild(words); box.appendChild(row);
+      });
+    });
+    $('say').hidden = true; $('trip').hidden = false;
+    spots.forEach(function (x) {   // drawn only once its bytes are here, with its credit
+      var p = pic(x.top.photo);
+      if (p) show(p, 1200, x.top.name, function (img) { x.slot.appendChild(img); x.slot.appendChild(el('b', '', x.top.name)); x.slot.appendChild(creditOf(p)); x.slot.hidden = false; });
+    });
+    var hero = document.querySelector('.hero'), cover = pic(t.cover);   // no cover: the colour ground stays
+    if (cover) show(cover, 1600, '', function (img) { img.className = 'ph'; hero.insertBefore(img, hero.firstChild); hero.querySelector('.wrap').appendChild(creditOf(cover)); });
+  }
+
+  function load() {
+    if (!code) { say('This link is not complete', 'Ask your friend to send it again.', false); return; }
+    say('Opening the trip…', '', false);
+    // A copy on this laptop may show a sample; brimm.ai never can.
+    var sample = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.TRIP_SAMPLE;
+    (sample ? Promise.resolve(new Response(JSON.stringify(sample))) : ask({ service: 'sharedTrip', slug: code })).then(function (r) {
+      if (!r.ok) throw new Error('status ' + r.status);
+      return r.json();
+    }).then(function (t) {
+      doors(t && t.shared === true);
+      if (t && t.shared === false) { say('This trip is no longer shared', 'Ask your friend for a new link.', false); return; }
+      if (!t || t.shared !== true || !Array.isArray(t.days)) throw new Error('shape');
+      draw(t);
+    }).catch(function () {   // not reached is not "no longer shared"
+      if (navigator.onLine === false) say("You're offline", 'The trip needs a connection to open.', true);
+      else say("That didn't go through", 'The trip could not be opened just now.', true);
+    });
+  }
+  $('again').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

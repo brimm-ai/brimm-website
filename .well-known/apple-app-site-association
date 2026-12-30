@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "LS6Q38756D.ai.brimm.app"
+        ],
+        "components": [
+          {
+            "/": "/t/????????????????",
+            "comment": "a shared trip"
+          }
+        ]
+      }
+    ]
+  }
+}

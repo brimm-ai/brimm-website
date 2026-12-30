@@ -7,3 +7,5 @@ exclude:
   - .githooks
   - .gitignore
   # (assets/check-engine.js, the bundled visa engine, is SERVED since the visa answer went on, 1 Nov 2026 — founder HQ #500)
+# The two files that let brimm.ai/t/<code> open in the app (HQ #6032): GitHub Pages leaves out dot folders unless they are named.
+include: [".well-known"]
