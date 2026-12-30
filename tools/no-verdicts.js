@@ -48,6 +48,10 @@ const RULED = [
   // The insurance line's first sentence is also a tile title on its own (without its full stop), so that sentence is listed by itself.
   'Travel health insurance is required for this visit',
   'Easier entry depends on your profession. Check the official list to see if yours qualifies.',
+  // founder, 31 Dec 2026 (HQ #6001): Malaysia ends visa-free entry for Indian passports on 1 January 2027 — his own words, on the Malaysia
+  // guide for Indian passport holders. The second sentence goes once nobody can read it as today's rule (January 2027).
+  'Arrivals from 1 January 2027: e-Visa · Apply online before you travel.',
+  'Arrivals up to 31 December 2026 stay visa-free.',
 ];
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"');
 /** What a visitor or a crawler reads: text, meta content, alt/title/aria-label, ld+json — not CSS, not other scripts. */
